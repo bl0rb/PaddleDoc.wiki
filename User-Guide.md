@@ -12,6 +12,8 @@ Open PaddleDoc in your browser and sign in with your username (or email) and pas
 
 ### The Home screen
 
+![The Home screen with the New File Task button, Needs attention section, and recent jobs list](images/home.png)
+
 After signing in, Home shows you:
 
 - **New File Task** and **New import** — the two quick-start buttons for starting work.
@@ -30,7 +32,11 @@ Your account menu at the bottom links to **Settings** and, if you're an administ
 
 ## Processing documents
 
+![The Processing overview with stat tiles, the type-distribution chart, and recent jobs](images/processing.png)
+
 ### Starting a File Task
+
+![The File Task wizard's Profile step, listing OCR and VL profiles to choose from](images/filetask.png)
 
 Go to **Processing > File Task** (or click **New File Task** from Home). The File Task wizard has four steps:
 
@@ -72,6 +78,8 @@ A job run against a vision-language connection (rather than a static PaddleOCR p
 
 ## Working with jobs
 
+![The Jobs list with folder tree, status filter chips, and per-row actions](images/jobs.png)
+
 Go to **Processing > Jobs** to browse everything that's been processed (or is still processing).
 
 ### Filtering and searching
@@ -99,6 +107,8 @@ Folder-level actions (in the Folders sidebar) mirror some of these: download all
 
 ### The markdown editor and versions
 
+![A job's detail page showing metadata, the markdown preview, and the version history table](images/job-detail.png)
+
 Open any finished job to see its detail page: filename, status, profile used, page/block counts, and a **Markdown Preview** with **Preview** and **Edit** tabs.
 
 - Click **Edit markdown** (or the pencil icon in the jobs list) to edit the markdown directly, including its YAML frontmatter. Saving creates a new version and returns you to preview mode with a "Saved as version N" confirmation.
@@ -111,9 +121,13 @@ Some jobs are protected with a document password (set at upload time via the bac
 
 ## Importing from Confluence
 
+![The Imports list showing Confluence import runs with status and page counts](images/imports.png)
+
 Confluence import pulls pages from a Confluence space or page tree into PaddleDoc as markdown jobs — one job per page, with attachments optionally OCR'd as their own jobs.
 
 ### 1. Create a connection
+
+![The Connections page with its External services and AI models tabs](images/connections.png)
 
 Go to **Connections > Confluence** and click **Add connection**. You'll need:
 
@@ -149,6 +163,8 @@ When **Use hierarchy as tags** was enabled for an import, each resulting job's t
 
 ## Mail API
 
+![The Mail inbox view with sender, subject, and status for ingested messages](images/mail.png)
+
 The Mail API lets an external system (an SMTP gateway, an automation tool like n8n, or a script) deliver an email directly into PaddleDoc for automatic markdown conversion of its attachments — no mailbox polling required.
 
 Send a `POST` request to `/api/v1/mail/messages` with either the raw email as the body (`Content-Type: message/rfc822`, the primary contract) or as `multipart/form-data` with a single `file` field (convenient for `curl -F` or n8n's form mode):
@@ -172,6 +188,8 @@ VL Benchmark runs one document through several vision-language models (or a stat
 
 ### Starting a run
 
+![The VL Benchmark start screen with file upload and VL connection/OCR profile checkboxes](images/benchmark.png)
+
 Go to **VL Benchmark**, drag or select a file (PDF, DOCX, PPTX, XLSX, XLS, PNG, JPG, JPEG), then choose:
 
 - Up to **6 VL connections** to include (checkboxes; each shows the connection's model name).
@@ -180,6 +198,8 @@ Go to **VL Benchmark**, drag or select a file (PDF, DOCX, PPTX, XLSX, XLS, PNG, 
 You need **2 to 7** combined variants selected in total. Click **Start benchmark** to upload and begin; you're taken to the run's report page.
 
 ### Reading the report
+
+![A benchmark report comparing variants side by side with Best result and Fastest badges](images/benchmark-report.png)
 
 The report page polls automatically until every variant reaches a terminal status. Each variant is shown as a card with its status, quality grade, and processing time; two badges highlight standout results:
 
@@ -212,6 +232,8 @@ The job detail page shows your **Last OpenWebUI push** status, including which k
 
 ## Personal settings
 
+![The Settings page's API tokens panel](images/settings.png)
+
 Go to **Settings** to manage your personal **API tokens** — used to call the PaddleDoc API programmatically (for example, from the Mail API or your own scripts).
 
 1. Enter a **name** for the token (and optionally an expiry in days — leave blank for no expiry).
@@ -221,5 +243,7 @@ Go to **Settings** to manage your personal **API tokens** — used to call the P
 Existing tokens can be revoked at any time from the table; a revoked token stops working immediately for any integration still using it.
 
 ## Admin areas (brief)
+
+![The Admin console's Users tab with roles, teams, and activation controls](images/admin-users.png)
 
 If your account has the administrator role, an **Admin** entry appears in the sidebar with a separate area for managing Users, Teams, SSO providers, VL model connections, and Paddle service settings. Those screens are covered elsewhere for administrators — this guide intentionally stays focused on day-to-day document processing.
